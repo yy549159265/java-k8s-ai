@@ -1,0 +1,32 @@
+server:
+  port: 9999
+
+spring:
+  application:
+    name: k8s-ai
+  devtools:
+    restart:
+      #开启热部署
+      enabled: true
+      #热部署重新加载java下面类文件
+      additional-paths: src/main/java
+  ai:
+    openai:
+      api-key: none
+    retry:
+      on-client-errors: true
+
+ai:
+  tools:
+    timeoutSeconds: 10
+    maxAttempts: 3
+    retry-interval-millis: 1000
+  api-keys: sk-28a7142ef8c14c9dbddfd09096290ffb
+  base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+
+
+
+
+logging:
+  level:
+    com.k8s.ai: ${LOG_LEVEL:info}
